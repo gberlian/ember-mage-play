@@ -17,7 +17,20 @@
   #load { position: fixed; inset: 0; display: grid; place-items: center; background: #1b1e26; color: #cfd3dc; font: 15px system-ui; }
   #online { position: fixed; right: 12px; top: 12px; padding: 7px 14px; border: 0; border-radius: 6px;
             background: rgba(20,20,40,.7); color: #fff; font: 600 13px system-ui; cursor: pointer; }
-  #load[hidden], #play[hidden], #touch[hidden], #online[hidden] { display: none; }
+  #prog { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; pointer-events: none; color: #fff; font: 600 13px system-ui; text-shadow: 0 1px 2px #000; }
+  #prog .lv { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(20,20,40,.75); border: 2px solid #e8c25a; }
+  #prog .bars { display: grid; gap: 3px; width: 180px; }
+  #prog .bar2 { height: 5px; background: rgba(0,0,0,.45); border-radius: 3px; overflow: hidden; }
+  #prog .bar2 i { display: block; height: 100%; width: 0; }
+  #prog .xp i { background: #e8c25a; } #prog .mana i { background: #4aa3ff; }
+  #prog .slots { display: flex; gap: 4px; }
+  #prog .slot { position: relative; width: 26px; height: 26px; border-radius: 4px; background: rgba(20,20,40,.7); display: grid; place-items: center; font-size: 11px; overflow: hidden; }
+  #prog .slot b { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.6); }
+  #prog .slot.off { opacity: .3; }
+  #quest { position: fixed; left: 50%; bottom: 54px; transform: translateX(-50%); color: #fff; font: 600 14px system-ui; text-shadow: 0 1px 3px #000; pointer-events: none; white-space: nowrap; }
+  #quest b { color: #e8c25a; font-weight: 700; margin-left: 6px; }
+  #levelup { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); color: #ffe08a; font: 800 44px system-ui; text-shadow: 0 2px 10px #000, 0 0 24px #e8a52a; pointer-events: none; transition: opacity .6s; }
+  #load[hidden], #play[hidden], #touch[hidden], #online[hidden], #prog[hidden], #levelup[hidden], #quest[hidden] { display: none; }
   #touch { position: fixed; inset: 0; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; }
   #stick { position: absolute; left: 24px; bottom: 24px; width: 132px; height: 132px; border-radius: 50%;
            background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); pointer-events: auto; touch-action: none; }
@@ -29,13 +42,16 @@
   #load .bar { width: min(320px, 70vw); height: 4px; margin-top: 14px; background: #333a48; border-radius: 2px; overflow: hidden; }
   #load .bar i { display: block; height: 100%; width: 0; background: #cfd3dc; transition: width .15s; }
 </style>
-<script>globalThis.__static={"wasmSize":{"threaded":19344313,"single":19200304},"logicVersion":1796110575230,"server":"wss://prospective-boost-shelf-occurred.trycloudflare.com/"}</script>
+<script>globalThis.__static={"wasmSize":{"threaded":19344313,"single":19200304},"logicVersion":1796113744242,"server":"wss://prospective-boost-shelf-occurred.trycloudflare.com/"}</script>
 <script src="./coi-serviceworker.js"></script>
 </head>
 <body>
 <div id="wrap"><canvas id="game" tabindex="0"></canvas></div>
 <div id="aim"></div>
 <div id="hud"></div>
+<div id="prog" hidden><div class="lv" id="lv">1</div><div class="bars"><div class="bar2 xp"><i id="xp"></i></div><div class="bar2 mana"><i id="mana"></i></div></div><div class="slots" id="slots"></div></div>
+<div id="levelup" hidden></div>
+<div id="quest" hidden></div>
 <button id="play" hidden>Click to play</button>
 <button id="online" hidden>Play online</button>
 <div id="touch" hidden>
