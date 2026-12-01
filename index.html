@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RuneCraft</title>
-<meta http-equiv="refresh" content="0; url=https://runecraft.fun/">
-<link rel="canonical" href="https://runecraft.fun/">
 <style>body{margin:0;background:#1c1726;color:#e9e3f5;font:16px system-ui,sans-serif;display:grid;place-items:center;height:100vh}a{color:#ffb347}</style>
-</head><body><p><a href="https://runecraft.fun/">runecraft.fun</a> · <a href="classic/">classic</a></p>
-<script>location.replace("https://runecraft.fun/"+location.search)</script></body></html>
+</head><body><p><a href="bevy/">RuneCraft</a> · <a href="classic/">classic</a></p>
+<script>
+// Front door: the Bevy build, online on the home game server unless the link names another one.
+const q = new URLSearchParams(location.search);
+if (!q.has("server") && !q.has("solo")) q.set("server", "wss://prospective-boost-shelf-occurred.trycloudflare.com/");
+q.delete("solo");
+location.replace("bevy/" + (q.toString() ? "?" + q : ""));
+</script></body></html>
